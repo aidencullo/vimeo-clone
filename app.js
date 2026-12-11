@@ -1,23 +1,16 @@
 // Vimeo-inspired clone — original code, sample films only.
-// Sample videos: public Blender open movies from Google's sample bucket.
+// Sample videos: public Blender open movies streamed from the Internet Archive
+// (Google's sample bucket, the previous source, now returns 403 on every file).
 // Thumbnails: picsum.photos placeholders. No Vimeo code, assets or branding copied.
 
-const BUCKET = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/";
+const ARCHIVE = "https://archive.org/download/";
 const thumb = (seed) => `https://picsum.photos/seed/${seed}/640/360`;
 
 const VIDEOS = [
-  { id: "bbb", title: "Big Buck Bunny", creator: "Blender Foundation", category: "Animation", duration: "9:56", views: "2.4M views · 3 weeks ago", src: BUCKET + "BigBuckBunny.mp4", thumb: thumb("bunny"), desc: "A giant rabbit takes revenge on three bullying rodents in this beloved Blender open movie. Comedy, slapstick and some very good fur." },
-  { id: "sintel", title: "Sintel", creator: "Blender Foundation", category: "Staff Picks", duration: "14:48", views: "1.8M views · 1 month ago", src: BUCKET + "Sintel.mp4", thumb: thumb("sintel"), desc: "A lonely young woman searches for the baby dragon she once befriended. A short fantasy film about loss, and what we chase to undo it." },
-  { id: "tos", title: "Tears of Steel", creator: "Blender Foundation", category: "Staff Picks", duration: "12:14", views: "1.1M views · 2 months ago", src: BUCKET + "TearsOfSteel.mp4", thumb: thumb("steel"), desc: "Forty years in the future, a group of scientists in Amsterdam try to change the past and save a robot's broken heart. Sci-fi, made in the open." },
-  { id: "ed", title: "Elephants Dream", creator: "Orange Open Movie Project", category: "Animation", duration: "10:53", views: "860K views · 2 months ago", src: BUCKET + "ElephantsDream.mp4", thumb: thumb("elephant"), desc: "Two travellers wander an infinite, dreamlike machine. The first film ever made with open-source tools — strange, beautiful, and still worth a watch." },
-  { id: "blaze", title: "For Bigger Blazes", creator: "Google Chromecast", category: "Documentary", duration: "0:15", views: "940K views · 5 days ago", src: BUCKET + "ForBiggerBlazes.mp4", thumb: thumb("blaze"), desc: "A short, bright spot about starting bigger fires — the creative kind." },
-  { id: "escapes", title: "For Bigger Escapes", creator: "Google Chromecast", category: "Travel", duration: "0:15", views: "720K views · 1 week ago", src: BUCKET + "ForBiggerEscapes.mp4", thumb: thumb("escapes"), desc: "Fifteen seconds on getting out of town and into somewhere wider." },
-  { id: "fun", title: "For Bigger Fun", creator: "Google Chromecast", category: "Music", duration: "1:00", views: "610K views · 4 days ago", src: BUCKET + "ForBiggerFun.mp4", thumb: thumb("fun"), desc: "A minute of pure, uncomplicated fun. Turn it up." },
-  { id: "joyrides", title: "For Bigger Joyrides", creator: "Google Chromecast", category: "Sports", duration: "0:15", views: "480K views · 6 days ago", src: BUCKET + "ForBiggerJoyrides.mp4", thumb: thumb("joyride"), desc: "Short, fast, and a little reckless — in the best way." },
-  { id: "meltdowns", title: "For Bigger Meltdowns", creator: "Google Chromecast", category: "Music", duration: "0:15", views: "390K views · 2 weeks ago", src: BUCKET + "ForBiggerMeltdowns.mp4", thumb: thumb("meltdown"), desc: "When it all falls apart, at least make it cinematic." },
-  { id: "trips", title: "For Bigger Trips", creator: "Google Chromecast", category: "Travel", duration: "0:15", views: "510K views · 1 week ago", src: BUCKET + "ForBiggerTrips.mp4", thumb: thumb("trips"), desc: "Pack light, go far, film everything." },
-  { id: "subaru", title: "Subaru Outback — On Street and Dirt", creator: "Subaru", category: "Documentary", duration: "9:54", views: "1.3M views · 3 weeks ago", src: BUCKET + "SubaruOutbackOnStreetAndDirt.mp4", thumb: thumb("subaru"), desc: "An Outback, a dirt road, and the case for going the long way home." },
-  { id: "weare", title: "We Are Going On Bullrun", creator: "Bullrun", category: "Sports", duration: "0:54", views: "275K views · 3 days ago", src: BUCKET + "WeAreGoingOnBullrun.mp4", thumb: thumb("bullrun"), desc: "Engines, highways and a convoy that does not believe in speed limits (on closed roads, obviously)." },
+  { id: "bbb", title: "Big Buck Bunny", creator: "Blender Foundation", category: "Animation", duration: "9:56", views: "2.4M views · 3 weeks ago", src: ARCHIVE + "BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4", thumb: thumb("bunny"), desc: "A giant rabbit takes revenge on three bullying rodents in this beloved Blender open movie. Comedy, slapstick and some very good fur." },
+  { id: "sintel", title: "Sintel", creator: "Blender Foundation", category: "Staff Picks", duration: "14:48", views: "1.8M views · 1 month ago", src: ARCHIVE + "Sintel_201809/Sintel.mp4", thumb: thumb("sintel"), desc: "A lonely young woman searches for the baby dragon she once befriended. A short fantasy film about loss, and what we chase to undo it." },
+  { id: "tos", title: "Tears of Steel", creator: "Blender Foundation", category: "Staff Picks", duration: "12:14", views: "1.1M views · 2 months ago", src: ARCHIVE + "tears-of-steel_202601/Tears%20of%20Steel.mp4", thumb: thumb("steel"), desc: "Forty years in the future, a group of scientists in Amsterdam try to change the past and save a robot's broken heart. Sci-fi, made in the open." },
+  { id: "ed", title: "Elephants Dream", creator: "Orange Open Movie Project", category: "Animation", duration: "10:53", views: "860K views · 2 months ago", src: ARCHIVE + "ElephantsDream_628/ElephantsDream_720p_DivXPlus_512kb.mp4", thumb: thumb("elephant"), desc: "Two travellers wander an infinite, dreamlike machine. The first film ever made with open-source tools — strange, beautiful, and still worth a watch." },
 ];
 
 const COMMENTS = {

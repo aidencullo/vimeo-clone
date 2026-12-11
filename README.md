@@ -2,19 +2,19 @@
 
 A static, client-only video platform inspired by Vimeo — not a copy of Vimeo's code, branding, or assets. Home feed, Staff Picks, categories, search, watch page with player, likes, comments (local only), and a mock upload that plays a file in your own browser.
 
-Live: https://aidencullo.github.io/vimeo-clone/ (once GitHub Pages is enabled)
+Live: https://aidencullo.github.io/vimeo-clone/
 
 ## What's in v0.1
 
 - `index.html` — layout: top bar, search, categories, hero Staff Pick, home grid, watch page, upload modal
 - `style.css` — clean Vimeo-like styling (white, blue `#00adef` accent, rounded cards)
-- `app.js` — 12 sample videos, search + category filters, watch / up next, likes, comments, local-only upload via `URL.createObjectURL`
+- `app.js` — 4 sample films, search + category filters, watch / up next, likes, comments, local-only upload via `URL.createObjectURL`
 
 ## How videos are "stored" right now
 
 They aren't — not on a server.
 
-- Sample videos are public MP4s streamed straight from Google's sample bucket (`commondatastorage.googleapis.com/gtv-videos-bucket/sample/`): Big Buck Bunny, Sintel, Tears of Steel, Elephants Dream, etc.
+- Sample videos are public MP4s streamed straight from the Internet Archive: Big Buck Bunny, Sintel, Tears of Steel, Elephants Dream. (They used to stream from Google's sample bucket, which now returns 403 on every file.)
 - Thumbnails are placeholder images from picsum.photos.
 - Uploads never leave your browser. Picking a file creates a local object URL and the video plays from that. Refresh and it's gone.
 - Likes and your comments are saved in `localStorage` only.
