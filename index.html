@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vimeo Clone — Watch, share and discover videos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#" onclick="goHome(); return false;">vimeo<span class="logo-clone"> clone</span></a>
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Search videos, creators, categories…" oninput="onSearch(this.value)">
+    <button aria-label="Search">⌕</button>
+  </div>
+  <nav class="topnav">
+    <button class="navlink active" data-cat="all" onclick="setCategory('all', this)">Home</button>
+    <button class="navlink" data-cat="Staff Picks" onclick="setCategory('Staff Picks', this)">Staff Picks</button>
+    <button class="navlink" data-cat="Documentary" onclick="setCategory('Documentary', this)">Documentary</button>
+    <button class="navlink" data-cat="Music" onclick="setCategory('Music', this)">Music</button>
+    <button class="navlink" data-cat="Animation" onclick="setCategory('Animation', this)">Animation</button>
+  </nav>
+  <div class="actions">
+    <button class="btn upload" onclick="openUpload()">＋ Upload</button>
+    <button class="btn ghost" onclick="alert('Sign-in is mocked in this clone — no account needed.')">Log in</button>
+    <button class="btn primary" onclick="alert('Join is mocked in this clone — no account needed.')">Join free</button>
+  </div>
+</header>
+
+<main id="homeView">
+  <section class="hero" id="hero"></section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="feedTitle">Staff Picks</h2>
+      <p class="section-sub">Hand-picked films, chosen for craft, story and originality.</p>
+    </div>
+    <div class="grid" id="videoGrid"></div>
+    <p class="empty" id="emptyState" hidden>No videos match that search yet. Try another word, or upload your own.</p>
+  </section>
+
+  <section class="section">
+    <h2>Browse by category</h2>
+    <div class="chips" id="categoryChips"></div>
+  </section>
+
+  <section class="section about">
+    <h2>What this is</h2>
+    <p>A Vimeo-inspired video platform, built from scratch — not a copy of Vimeo's code, branding or assets.
+    Watch the films below, open any one to see its watch page, like it, leave a comment, or upload a video
+    from your own computer. Uploads play only in your browser and are never sent anywhere.</p>
+    <p>Sample films are public Blender open movies, streamed from Google's public sample bucket.
+    Thumbnails are placeholder images.</p>
+  </section>
+</main>
+
+<main id="watchView" hidden>
+  <button class="back" onclick="goHome()">← Back to browse</button>
+  <div class="watch-layout">
+    <div class="player-col">
+      <video id="player" controls playsinline></video>
+      <h1 id="watchTitle"></h1>
+      <div class="watch-meta">
+        <span id="watchCreator"></span>
+        <span id="watchStats"></span>
+      </div>
+      <div class="watch-actions">
+        <button class="btn" id="likeBtn" onclick="toggleLike()">♡ Like</button>
+        <button class="btn" onclick="shareVideo()">↗ Share</button>
+        <button class="btn" onclick="alert('Download is mocked — sample videos stream from a public bucket.')">↓ Download</button>
+      </div>
+      <p id="watchDesc" class="desc"></p>
+      <h3>Comments</h3>
+      <div class="comment-form">
+        <input id="commentInput" type="text" placeholder="Add a thoughtful comment…" onkeydown="if(event.key==='Enter') addComment()">
+        <button class="btn primary" onclick="addComment()">Post</button>
+      </div>
+      <ul id="commentList" class="comments"></ul>
+    </div>
+    <aside class="upnext-col">
+      <h3>Up next</h3>
+      <div id="upNext"></div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="uploadModal" hidden>
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeUpload()">✕</button>
+    <h2>Upload a video</h2>
+    <p>Pick a video file on your computer. It plays locally in your browser only — nothing is uploaded to a server.</p>
+    <label class="field">Title <input id="upTitle" type="text" placeholder="My film"></label>
+    <label class="field">Creator <input id="upCreator" type="text" placeholder="Your name"></label>
+    <label class="field">Category
+      <select id="upCategory">
+        <option>Staff Picks</option><option>Documentary</option><option>Music</option>
+        <option>Animation</option><option>Sports</option><option>Travel</option>
+      </select>
+    </label>
+    <label class="field">Video file <input id="upFile" type="file" accept="video/*"></label>
+    <button class="btn primary wide" onclick="doUpload()">Upload &amp; watch</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
